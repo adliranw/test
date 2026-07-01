@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>شوخی نمایشی</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#101010;
+    color:#fff;
+    font-family:tahoma;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    width:500px;
+    text-align:center;
+}
+
+h2{
+    color:#ff2b2b;
+    margin-bottom:25px;
+    animation:blink .6s infinite;
+}
+
+.progress{
+    width:100%;
+    height:32px;
+    background:#333;
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#00ff55,#00c853);
+    transition:width .03s linear;
+}
+
+#percent{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#message{
+    display:none;
+    margin-top:25px;
+    font-size:28px;
+    color:#ff2b2b;
+    font-weight:bold;
+    animation:pop 1s, blinkMessage 0.8s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.4;
+    }
+}
+
+@keyframes blinkMessage{
+    0%,100%{
+        opacity:5;
+    }
+    50%{
+        opacity:.15;
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2 id="status">🚨 در حال ارسال اطلاعات...</h2>
+
+<div class="progress">
+    <div class="bar" id="bar"></div>
+</div>
+
+<div id="percent">0%</div>
+
+<div id="message">
+دستگاه شما هک شده و پیج اینستاگرام و حساب های کاربری شما به زودی از دسترس خارج خواهد شد
+
+</div>
+
+</div>
+
+<script>
+
+let progress = 0;
+
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+const status = document.getElementById("status");
+const message = document.getElementById("message");
+
+const timer = setInterval(() => {
+
+    progress++;
+
+    if(progress > 100) progress = 100;
+
+    bar.style.width = progress + "%";
+    percent.innerHTML = progress + "%";
+
+    if(progress === 100){
+
+        clearInterval(timer);
+
+        status.style.animation = "none";
+        status.style.color = "#00ff80";
+        status.innerHTML = "✅ اطلاعات با موفقیت به سرور آموزشگاه ربوتکس ارسال شد.";
+
+        message.style.display = "block";
+    }
+
+},35);
+
+</script>
+
+</body>
+</html>
